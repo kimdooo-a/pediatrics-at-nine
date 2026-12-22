@@ -1,0 +1,3 @@
+{ "name": "pediatrics-at-nine", "version": "1.0.0", "private": true, "type": "module", "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": { "fetch": "node scripts/fetch.mjs raw", "pair": "node scripts/pair.mjs raw data/pairs.json", "build": "node scripts/build.mjs raw data/pairs.json docs && node scripts/og.mjs docs", "refresh": "npm run fetch && npm run pair && npm run build" } }

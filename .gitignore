@@ -1,0 +1,6 @@
+/raw/
+/data/
+node_modules/
+.env*
+*.key
+dist/

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kimdooo-a.github.io/pediatrics-at-nine/sitemap.xml
