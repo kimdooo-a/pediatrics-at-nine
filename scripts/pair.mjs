@@ -52,7 +52,9 @@ for (const r of regions) {
       const kid = x => /소아|어린이|아동/.test(x), hosp = x => /병원|의료원/.test(x);
       const sure = /일치/.test(chk), soft = how !== '전체 이름' && how !== '동네·전화';
       if (/다름/.test(chk) || (soft && !sure && (hosp(e.name) !== hosp(h.dutyName) || (!hosp(h.dutyName) && kid(e.name) !== kid(h.dutyName))))) { bump('증거 부족'); miss.push({ r: r.slug, name: e.name, n: 1 }); continue; }
-      bump(how); hits.push({ name: e.name, how, chk, h, dg, ph, id: e.id, slug: e.slug }); }
+      // 전화나 동네로 확인되지 않으면, 그 지역에서 하나뿐인 이름이 공식 기관명과 똑같을 때만 남긴다 (띄어쓰기·괄호·법인 이름은 떼고 견준다)
+      if (!sure && !(how === '전체 이름' && bare(nm) === bare(h.dutyName))) { bump('이름이 똑같지 않음'); miss.push({ r: r.slug, name: e.name, n: 1 }); continue; }
+      bump(how); bump(sure ? '= 동네나 전화로 확인' : '= 이름으로 확인'); hits.push({ name: e.name, how, chk, h, dg, ph, id: e.id, slug: e.slug }); }
     else { bump(c.length ? '같은 이름 여럿' : '못 찾음'); miss.push({ r: r.slug, name: e.name, n: c.length }); }
   }
   out.push({ slug: r.slug, name: r.name_ko, list: L.length, hits });

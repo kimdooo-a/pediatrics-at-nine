@@ -26,7 +26,7 @@ for (const o of out) {
   const r = regions.find(x => x.slug === o.slug), d = S(`pedall/${o.slug}.json`), who = {};
   for (const p of d.responses) for (const e of p.entities ?? []) (who[e.id] ??= new Set()).add(p.model_id);
   const mn = Object.fromEntries(d.models.map(m => [m.model_id, m.name])), ai = new Map();
-  for (const x of o.hits) { const q = ai.get(x.h.hpid) ?? { ...rec(x.h), w: [] }; q.w = [...new Set([...q.w, ...[...(who[x.id] ?? [])].map(k => mn[k] ?? k)])]; ai.set(x.h.hpid, q); }
+  for (const x of o.hits) { const q = ai.get(x.h.hpid) ?? { ...rec(x.h), w: [], v: 0 }; if (/일치/.test(x.chk)) q.v = 1; q.w = [...new Set([...q.w, ...[...(who[x.id] ?? [])].map(k => mn[k] ?? k)])]; ai.set(x.h.hpid, q); }
   const list = all.filter(h => inRegion(h.dutyAddr ?? '', r));
   const rest = list.filter(h => !ai.has(h.hpid) && times(h).some(Boolean)).map(h => ({ ...rec(h), k: /소아|어린이|아동|키즈|아이/.test(h.dutyName) || moon.has(h.hpid) ? 1 : 0 }));
   const c = list.filter(h => +h.wgs84Lat), g = { slug: o.slug, name: d.question.text.replace(/\s*소아(청소년)?과.*$/, '').trim() || short(r), up: byId[r.parent_id]?.name_ko ?? '', q: d.question.slug, text: d.question.text, week: d.week_start, answers: d.responses.length, ai: [...ai.values()], rest: rest.length, y: c.reduce((s, h) => s + +h.wgs84Lat, 0) / c.length, x: c.reduce((s, h) => s + +h.wgs84Lon, 0) / c.length };
@@ -36,7 +36,7 @@ const dist = (a, b) => Math.hypot((a.y - b.y) * 111, (a.x - b.x) * 88);
 for (const g of R) g.near = R.filter(x => x !== g).map(x => [dist(g, x), x]).sort((a, b) => a[0] - b[0]).filter(x => x[0] < 45).slice(0, 5).map(x => ({ slug: x[1].slug, name: x[1].name, km: Math.round(x[0]) }));
 const open = (h, d, t) => h.h[d - 1] && h.h[d - 1][0] <= t && t < h.h[d - 1][1];
 const sum = (d, t) => R.reduce((s, g) => s + g.ai.filter(h => open(h, d, t)).length, 0), zero = (d, t) => R.filter(g => !g.ai.some(h => open(h, d, t))).length;
-const fact = { regions: R.length, answers: R.reduce((s, g) => s + g.answers, 0), total: R.reduce((s, g) => s + g.ai.length, 0), uniq: new Set(R.flatMap(g => g.ai.map(h => h.i))).size, tue10: sum(2, 600), tue21: sum(2, 1260), sun21: sum(7, 1260), sun21zero: zero(7, 1260), week: R[0].week, read: new Date(+fs.statSync(path.join(SRC, 'hosp')).mtime + 324e5).toISOString().slice(0, 10) };
+const fact = { regions: R.length, answers: R.reduce((s, g) => s + g.answers, 0), total: R.reduce((s, g) => s + g.ai.length, 0), checked: R.reduce((s, g) => s + g.ai.filter(h => h.v).length, 0), uniq: new Set(R.flatMap(g => g.ai.map(h => h.i))).size, tue10: sum(2, 600), tue21: sum(2, 1260), sun21: sum(7, 1260), sun21zero: zero(7, 1260), week: R[0].week, read: new Date(+fs.statSync(path.join(SRC, 'hosp')).mtime + 324e5).toISOString().slice(0, 10) };
 fs.writeFileSync(path.join(OUT, 'data', 'facts.json'), JSON.stringify(fact, null, 1)); console.log(fact);
 // 첫 화면용: 지역마다 요일(8칸)×30분(48칸)에 여는 곳 수
 fs.writeFileSync(path.join(OUT, 'data', 'now.json'), JSON.stringify(Object.fromEntries(R.map(g => [g.slug, [1, 2, 3, 4, 5, 6, 7, 8].map(d => Array.from({ length: 48 }, (_, i) => g.ai.filter(h => open(h, d, i * 30)).length))]))));

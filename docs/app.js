@@ -10,7 +10,7 @@ const row = h => { const li = el('li'), a = el('a', 'call', '전화'), d = el('d
   d.append(el('span', 'till' + (m <= 60 ? ' soon' : ''), `${hm(h.h[day - 1][1])}까지, ${m >= 60 ? Math.floor(m / 60) + '시간 ' : ''}${m % 60 ? m % 60 + '분 ' : ''}남음`));
   d.append(el('span', 'addr', h.a + (k != null ? ` (직선 ${k.toFixed(1)}km)` : ''))); if (h.m) d.append(el('span', 'moon', '달빛어린이병원·소아전문센터 목록에 있음'));
   if (h.e) d.append(el('span', 'memo', '병원이 적은 안내: ' + h.e));
-  if (h.w?.length) { const w = el('span', 'who'), l = el('a', '', `${h.w.join(', ')} 답에 나옴`); l.href = G.q; w.append(l, ` (${G.week} 주)`); d.append(w); }
+  if (h.w?.length) { const w = el('span', 'who'), l = el('a', '', `${h.w.join(', ')} 답에 나옴`); l.href = G.q; w.append(l, ` (${G.week} 주). 공식 목록과 ${h.v ? '동네나 전화로' : '이름으로'} 확인`); d.append(w); }
   const mp = el('a', 'map', '길 찾기'); mp.href = h.y ? `https://map.kakao.com/link/to/${encodeURIComponent(h.n)},${h.y},${h.x}` : 'https://map.kakao.com/?q=' + encodeURIComponent(h.a); mp.target = '_blank'; mp.rel = 'noopener'; d.append(mp);
   if (h.t) a.href = 'tel:' + h.t; else { a.removeAttribute('href'); a.textContent = '번호 없음'; } a.setAttribute('aria-label', h.n + ' ' + (h.t || '번호 없음')); a.append(el('small', '', h.t)); li.append(d, a); return li; };
 const sort = L => L.sort((a, b) => me ? km(a) - km(b) : left(b) - left(a));
