@@ -19,3 +19,4 @@ nav b{color:var(--lit);font-weight:700}nav .dark,nav .dark b{color:var(--dim)}#s
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(min-width:700px){h1{min-height:2.9em}}
 .memo{color:var(--ink)!important;border-left:3px solid var(--dim);padding-left:10px;margin:6px 0}
+.keep{background:none;border:0;text-decoration:underline;text-underline-offset:3px;font-size:15px;min-height:44px;padding:10px 0 0;margin-left:18px}.keep[aria-pressed=true]{color:var(--lit)}#kept .keep{margin-left:0}#kept{border-left:7px solid var(--lit);padding-left:16px;margin:22px 0 26px}#kept h2{margin-top:0}#kept li{padding:12px 0}#kept .off{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--dim)}.qs{display:flex;flex-wrap:wrap;gap:0 18px}.qs a{padding:9px 0}
